@@ -106,7 +106,7 @@ if(Astro.props.article) schemaGraph.push({...Astro.props.article, mainEntityOfPa
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index, follow" : "noindex, nofollow"} />
+    <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" && !/^\/review\/?$/.test(Astro.url.pathname) ? "index, follow" : "noindex, nofollow"} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
