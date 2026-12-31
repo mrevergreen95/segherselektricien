@@ -1,11 +1,86 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import {company,locations,services,serviceCategories} from '@/lib/data';
-import LeadForm from '@/components/LeadForm.astro';
+import { company } from '@/lib/data';
 import '@/styles/globals.css';
 ---
-<Layout title="Een ervaring delen | Seghers Elektricien in Helmond" description="Deel je ervaring met Seghers Elektricien in Helmond via Google of geef je feedback rechtstreeks aan ons door. We horen graag wat je van ons werk vond.">
-<main class="bg-slate-50 py-14 px-5"><div class="mx-auto max-w-3xl">
-<div class="min-w-0"><a class="font-bold text-brand-primary" href="/">← Seghers Elektricien</a>
-<h1 class="text-4xl font-extrabold tracking-tight mt-6 mb-5">Hoe heb je ons werk ervaren?</h1>
-<div class="prose prose-slate prose-a:text-brand-primary-dark max-w-full"><p>Wat ging goed en wat kunnen we verbeteren? Deel je ervaring op Google of neem rechtstreeks contact met ons op.</p><a class="inline-block rounded-xl bg-brand-dark text-white! no-underline px-6 py-3" href={company.googleReviewUrl}>Schrijf een Google-review →</a><p><a href={'mailto:'+company.email}>Stuur persoonlijke feedback</a></p></div></div></div></main></Layout>
+<Layout title="Beoordeel Seghers Elektricien | Helmond" description="Beoordeel je ervaring met Seghers Elektricien.">
+<main class="bg-slate-50 min-h-[70vh] py-14 px-5">
+  <div class="mx-auto max-w-xl">
+    <a class="font-bold text-brand-primary" href="/">← Seghers Elektricien</a>
+    <section class="mt-8 rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200 sm:p-10">
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Hoeveel sterren geef je ons?</h1>
+      <div id="review-stars" class="mt-7 flex items-center justify-center gap-2" role="radiogroup" aria-label="Aantal sterren">
+        {Array.from({ length: 5 }, (_, index) => (
+          <button type="button" class="review-star text-5xl leading-none text-slate-300 transition-colors hover:text-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary" data-rating={index + 1} role="radio" aria-label={`${index + 1} ${index === 0 ? 'ster' : 'sterren'}`} aria-checked="false">★</button>
+        ))}
+      </div>
+      <p id="review-status" class="sr-only" aria-live="polite"></p>
+      <form id="private-review" class="mt-8 hidden space-y-4" novalidate>
+        <input id="review-name" name="naam" type="text" autocomplete="name" placeholder="Je naam" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20" required />
+        <textarea id="review-message" name="review_message" rows="4" placeholder="Wat kunnen we verbeteren?" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20" required></textarea>
+        <button type="submit" class="w-full rounded-xl bg-brand-dark px-5 py-3 font-bold text-white transition hover:opacity-90">Versturen</button>
+        <p id="private-review-status" class="text-sm text-slate-600" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<script define:vars={{ googleReviewUrl: company.googleReviewUrl, portalUrl: company.portalUrl }}>
+  const stars = Array.from(document.querySelectorAll('.review-star'));
+  const privateReview = document.querySelector('#private-review');
+  const reviewStatus = document.querySelector('#review-status');
+  const privateReviewStatus = document.querySelector('#private-review-status');
+  let rating = 0;
+
+  const paintStars = (value) => {
+    stars.forEach((star) => {
+      const active = Number(star.dataset.rating) <= value;
+      star.classList.toggle('text-amber-400', active);
+      star.classList.toggle('text-slate-300', !active);
+      star.setAttribute('aria-checked', String(Number(star.dataset.rating) === value));
+    });
+  };
+
+  stars.forEach((star) => {
+    star.addEventListener('click', () => {
+      rating = Number(star.dataset.rating);
+      paintStars(rating);
+      if (rating >= 4) {
+        window.location.assign(googleReviewUrl);
+        return;
+      }
+      privateReview.classList.remove('hidden');
+      reviewStatus.textContent = 'Je feedback is welkom.';
+      document.querySelector('#review-name')?.focus();
+    });
+  });
+
+  privateReview.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const name = document.querySelector('#review-name').value.trim();
+    const message = document.querySelector('#review-message').value.trim();
+    if (!name || !message || !rating) return;
+    privateReviewStatus.textContent = 'Versturen…';
+    try {
+      const response = await fetch(portalUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          naam: name,
+          rating,
+          review_rating: rating,
+          review_message: message,
+          omschrijving: `Review van ${rating} sterren: ${message}`,
+          lead_type: 'review',
+          source_url: window.location.href,
+          portal_url: portalUrl
+        })
+      });
+      if (!response.ok) throw new Error('Review kon niet worden verzonden');
+      privateReviewStatus.textContent = 'Bedankt voor je feedback.';
+      privateReview.reset();
+    } catch (error) {
+      privateReviewStatus.textContent = 'Probeer het later opnieuw.';
+    }
+  });
+</script>
+</Layout>
