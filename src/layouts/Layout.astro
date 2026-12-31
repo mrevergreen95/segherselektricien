@@ -8,6 +8,7 @@ import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
 interface Props {
+  article?: Record<string,unknown>;
   title: string;
   description?: string;
   keywords?: string;
@@ -27,7 +28,7 @@ const {
   breadcrumbs,
 } = Astro.props;
 
-const canonicalURL = company.domain + Astro.url.pathname;
+const canonicalURL = company.domain + Astro.url.pathname.replace(/\/?$/, '/');
 const fullOgImage = company.domain + ogImage;
 
 const dayMap: Record<string, string> = {
@@ -94,6 +95,7 @@ if (faqs && faqs.length > 0) {
     })),
   });
 }
+if(Astro.props.article) schemaGraph.push({...Astro.props.article, mainEntityOfPage:canonicalURL,image:fullOgImage});
 ---
 
 <!doctype html>
@@ -117,7 +119,7 @@ if (faqs && faqs.length > 0) {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullOgImage} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={Astro.props.article?"article":"website"} />
     <meta property="og:locale" content="nl_NL" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -126,7 +128,7 @@ if (faqs && faqs.length > 0) {
 
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
-    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph }).replace(/</g,"\\u003c")} />
   </head>
   <body>
     <Header />

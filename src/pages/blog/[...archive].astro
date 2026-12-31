@@ -1,0 +1,46 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Card from '@/components/KnowledgeCard.astro';
+import {published,archives} from '@/lib/knowledge';
+import {company} from '@/lib/data';
+import '@/styles/globals.css';
+export async function getStaticPaths(){
+ const posts=await published();
+ const groups=[...new Map(posts.map(p=>[p.key,p.label]))];
+ return archives(posts).map(page=>({params:{archive:page.url.slice(6,-1)||undefined},props:{page,groups}}));
+}
+const {page,groups}=Astro.props;
+const {key,i,items,urls}=page;
+const label=key?items[0].label:'Kennisbank';
+const intro=key?items[0].intro:`Praktische tips en antwoorden van ${company.name}. Zoek een artikel of kies een onderwerp.`;
+const suffix=i?` · Pagina ${i+1}`:'';
+const links=key?[...new Map(items.flatMap(p=>p.ranked).map(s=>[s.slug,s.name])).entries()].slice(0,4):[];
+---
+<Layout title={`${label}${suffix} | ${company.name}`} description={intro+suffix}>
+<main class="bg-slate-50 px-4 py-14"><div class="max-w-6xl mx-auto">
+<header class="text-center max-w-2xl mx-auto"><p class="font-bold text-brand-primary text-sm">{company.name}</p><h1 class="text-4xl font-extrabold my-4">{label}{suffix}</h1><p>{intro}</p>
+<input type="search" id="kb-search" aria-label="Zoek in alle artikelen" class="mt-7 bg-white border border-slate-300 p-4 w-full rounded-xl" placeholder="Zoek in alle artikelen…" /></header>
+<nav aria-label="Onderwerpen" class="my-7 flex flex-wrap gap-2 justify-center">{[['','Alles'],...groups].map(([slug,name])=><a aria-current={key===slug?'page':undefined} class="px-4 py-2 rounded-full bg-white border border-slate-200 font-semibold aria-current:bg-brand-primary aria-current:text-white" href={slug?`/blog/categorie/${slug}/`:'/blog/'}>{name}</a>)}</nav>
+<div hidden id="kb-hits" aria-live="polite" class="max-w-3xl mx-auto"></div>
+<div id="kb-list"><div class="grid md:grid-cols-3 gap-6">{items.map(post=><Card post={post}/>)}</div>
+<nav class="flex justify-center gap-4 py-8" aria-label="Paginering">{i>0&&<a href={urls[i-1]}>← Vorige</a>}{urls.length>1&&<span>{i+1} / {urls.length}</span>}{urls[i+1]&&<a href={urls[i+1]}>Volgende →</a>}</nav>
+{links.length>0&&<section><h2 class="font-bold text-xl mb-2">Bijpassende diensten</h2>{links.map(([slug,name])=><a class="block py-2 text-brand-primary" href={`/diensten/${slug}/`}>{name} →</a>)}</section>}</div></div></main>
+<script>
+ const input=document.querySelector<HTMLInputElement>('#kb-search')!;
+ const hits=document.getElementById('kb-hits')!, list=document.getElementById('kb-list')!;
+ type Hit={title:string;description:string;slug:string;label:string};
+ let feed:Promise<Hit[]>|undefined;
+ input.addEventListener('input',async()=>{
+   const query=input.value.trim().toLowerCase(); hits.hidden=!query; list.hidden=!!query;
+   if(!query)return;
+   hits.textContent='Zoeken…';
+   try{
+     feed??=fetch('/blog.json').then(r=>r.json());
+     const rows=await feed;
+     if(query!==input.value.trim().toLowerCase())return;
+     const matches=rows.filter(p=>`${p.title} ${p.description} ${p.label}`.toLowerCase().includes(query));
+     hits.textContent=`${matches.length} resultaten`;
+     for(const p of matches){const link=document.createElement('a');link.href=`/blog/${p.slug}/`;link.textContent=p.title;link.className='block font-bold py-4 border-b border-slate-200 text-brand-primary';hits.append(link)}
+   }catch{feed=undefined;hits.textContent='Zoeken lukt nu niet. Probeer het opnieuw.';list.hidden=false}
+ });
+</script></Layout>

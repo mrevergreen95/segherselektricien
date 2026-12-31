@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
-  site: 'https://segherselektricien.nl',
+  site: 'https://www.segherselektricien.nl',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

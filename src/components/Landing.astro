@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import {published} from '@/lib/knowledge';
 import { services, locations, serviceCategories,company } from '@/lib/data';
 import content from '@/lib/content.json';
 import ServicePageLayout from './ServicePageLayout.astro';
@@ -7,8 +7,7 @@ interface Props {index:number;local:boolean}
 const {index,local}=Astro.props;
 const item=local?locations[index]:services[index];
 const page=content[item.slug as keyof typeof content];
-const articles=(await getCollection('blog')).sort((a,b)=>+b.data.pubDate - +a.data.pubDate);
-const latest=articles[0];
+const matches=(await published()).filter(p=>(local?p.towns:p.ranked).some(x=>x.slug===item.slug)).slice(0,3);
 const service=services[index];
 const here=locations[index];
 const distance=(p:typeof here)=> (here.lat-p.lat)**2+0.39*(here.lng-p.lng)**2;
@@ -20,9 +19,10 @@ const section=local?'Werkgebied':'Diensten';
 const anchor=local?'/#werkgebied':'/#alle-diensten';
 const toc=page.sections.map((s,i)=>({id:'onderdeel-'+i,label:s.heading}));
 ---
-<ServicePageLayout title={page.title} description={page.description} heading={page.heading} subheading={page.intro} badge={local?'Werkgebied • Noord-Brabant':serviceCategories.find(c=>c.slug===service.category)?.name} benefits={['Rechtstreeks overleg met Seghers in Helmond','Vooraf duidelijkheid over de werkzaamheden','Telefonisch bereikbaar bij spoed']} backHref={anchor} backLabel={'Alle '+(local?'plaatsen':'diensten')} sectionLabel={section} sectionHref={local?'/werkgebied/':'/diensten/'} preselectedService={local?'':item.slug} tocItems={toc} faqs={page.faq} relatedLinks={local?townLinks:tradeLinks} crossSiloLinks={{title:local?'Diensten in '+item.name:'Ook in deze plaatsen',links:local?tradeLinks:townLinks}} latestBlog={latest?{title:latest.data.title,category:latest.data.category,href:'/blog/'+latest.slug}:undefined} mapEmbedCity={local?item.name:undefined}>
+<ServicePageLayout title={page.title} description={page.description} heading={page.heading} subheading={page.intro} badge={local?'Werkgebied • Noord-Brabant':serviceCategories.find(c=>c.slug===service.category)?.name} benefits={['Rechtstreeks overleg met Seghers in Helmond','Vooraf duidelijkheid over de werkzaamheden','Telefonisch bereikbaar bij spoed']} backHref={anchor} backLabel={'Alle '+(local?'plaatsen':'diensten')} sectionLabel={section} sectionHref={local?'/werkgebied/':'/diensten/'} preselectedService={local?'':item.slug} tocItems={toc} faqs={page.faq} relatedLinks={local?townLinks:tradeLinks} crossSiloLinks={{title:local?'Diensten in '+item.name:'Ook in deze plaatsen',links:local?tradeLinks:townLinks}} mapEmbedCity={local?item.name:undefined}>
   <div slot="content" class="editorial">
   {!local && service.category==='storingen-spoedservice' && <button class="bg-brand-primary text-white px-5 py-3 rounded-xl font-bold mb-6" onclick={`window.location.href='${company.phoneLink}'`}>Spoed? Bel {company.phone}</button>}
   {page.sections.map((s,i)=><section id={toc[i].id} class="mb-7"><h2 class="font-extrabold text-2xl mb-3">{s.heading}</h2><p class="text-slate-700">{s.body}</p></section>)}
+  {matches.length>0&&<section class="my-8"><h2 class="font-bold text-xl">Meer lezen over {item.name}</h2>{matches.map(p=><a class="block py-2 text-brand-primary" href={`/blog/${p.id}/`}>{p.data.title} →</a>)}</section>}
   </div>
 </ServicePageLayout>

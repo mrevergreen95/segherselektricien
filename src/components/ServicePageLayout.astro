@@ -199,3 +199,13 @@ const breadcrumbTrail = [
     .spl-mobile-form { display: none; }
   }
 </style>
+<script>
+  if(location.hash==='#advies'){
+    const form=Array.from(document.querySelectorAll<HTMLElement>('[data-leadform]')).find(el=>el.offsetParent!==null);
+    if(form){
+      const calc=({'thuisbatterij-installeren':'1','zonnepanelen-aansluiten':'2'} as Record<string,string>)[form.dataset.preselected??''];
+      if(calc){form.querySelector<HTMLButtonElement>('[data-saving-start]')?.click();form.querySelector<HTMLButtonElement>(`[data-calc="${calc}"]`)?.click()}
+      requestAnimationFrame(()=>form.scrollIntoView({block:'start',behavior:'instant'}));
+    }
+  }
+</script>

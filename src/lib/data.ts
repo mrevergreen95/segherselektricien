@@ -1,7 +1,7 @@
 export const company = {
   liveLeadsEnabled: import.meta.env.PUBLIC_LIVE_LEADS === 'true',
   "name": "Seghers Elektricien",
-  "domain": "https://segherselektricien.nl",
+  "domain": "https://www.segherselektricien.nl",
   "skin": 1,
   "mapSide": "left",
   "clientId": "segherselektricien",
@@ -12,7 +12,7 @@ export const company = {
   "leadEmail": "info@segherselektricien.nl",
   "telegramChatId": "",
   "portalUrl": "https://segherselektricien.leadswebdashagency.nl/api/leads",
-  "reviewUrl": "https://segherselektricien.nl/review",
+  "reviewUrl": "https://www.segherselektricien.nl/review",
   "googleReviewUrl": "https://g.page/r/CbIT6CN7firHEBM/review",
   "webhook": "https://webdash-lead-router.little-king-94cc.workers.dev",
   "address": "Wethouder Van Wellaan 115",
