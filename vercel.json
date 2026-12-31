@@ -1,5 +1,6 @@
 {
   "trailingSlash": true,
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then PUBLIC_LIVE_LEADS=true npm run build; else npm run build; fi",
   "redirects": [
     {
       "source": "/diensten/elektrische-installaties/",
