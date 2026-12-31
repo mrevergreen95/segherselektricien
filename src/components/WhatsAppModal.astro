@@ -37,7 +37,7 @@ import '@/styles/globals.css';
     let isOpen = false;
 
     try {
-      const saved = JSON.parse(localStorage.getItem('wa_contact') || 'null');
+      const saved = JSON.parse(sessionStorage.getItem('seghers_wa_contact') || 'null');
       if (saved) {
         if (naamEl && !naamEl.value) naamEl.value = saved.naam || '';
         if (telEl && !telEl.value) telEl.value = saved.telefoon || '';
@@ -73,8 +73,8 @@ import '@/styles/globals.css';
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) closeModal(); });
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    let pending = ''; let sending = false; form.addEventListener('submit', async function (e) {
+      e.preventDefault(); if(sending) return;
       var naam = naamEl ? naamEl.value.trim() : '';
       var tel = telEl ? telEl.value.trim() : '';
       var digits = tel.replace(/\D/g, '');
@@ -90,10 +90,10 @@ import '@/styles/globals.css';
       }
       errorEl.classList.add('hidden');
 
-      try { localStorage.setItem('wa_contact', JSON.stringify({ naam: naam, telefoon: tel })); } catch (err) {}
+
 
       var waPayload = {
-        lead_id: 'wa_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+        lead_id: pending ||= 'wa_'+crypto.randomUUID(),
         submitted_at: new Date().toISOString(),
         lead_type: 'whatsapp',
         client_id: company.clientId,
@@ -108,15 +108,15 @@ import '@/styles/globals.css';
         omschrijving: 'WhatsApp contact geopend vanaf pagina: ' + window.location.pathname,
         fax_number: ''
       };
-      fetch(company.webhook, {
+      if(!company.liveLeadsEnabled){errorEl.textContent='Voorbeeldomgeving: WhatsApp is niet actief.';errorEl.classList.remove('hidden');return} sending=true; try { const response=await fetch(company.webhook, {signal:AbortSignal.timeout(14000),
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(waPayload)
-      }).catch(function () {});
+      }); if(!response.ok) throw Error(); pending='';
 
       var url = targetUrl || company.whatsapp;
-      window.open(url, '_blank');
-      closeModal();
+      window.location.assign(url);
+      closeModal(); } catch {errorEl.textContent='Verzending niet bevestigd. Probeer opnieuw of bel +31 85 212 4690.';errorEl.classList.remove('hidden')} finally {sending=false}
     });
   })();
 </script>

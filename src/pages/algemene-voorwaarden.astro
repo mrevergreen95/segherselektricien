@@ -1,71 +1,11 @@
 ---
-import { company } from '@/lib/data';
 import Layout from '@/layouts/Layout.astro';
+import {company,locations,services,serviceCategories} from '@/lib/data';
+import LeadForm from '@/components/LeadForm.astro';
 import '@/styles/globals.css';
-
-const title = `Algemene Voorwaarden | ${company.name}`;
-const description = `Algemene voorwaarden van ${company.name} voor al het loodgieterswerk: offertes, uitvoering, garantie, aansprakelijkheid en betaling.`;
-const breadcrumbs = [
-  { name: 'Home', href: '/' },
-  { name: 'Algemene Voorwaarden', href: '/algemene-voorwaarden' },
-];
 ---
-
-<Layout title={title} description={description} breadcrumbs={breadcrumbs}>
-  <div class="max-w-3xl mx-auto px-4 py-20 prose prose-lg">
-    <h1>Algemene Voorwaarden</h1>
-    <p><em>Van toepassing op alle werkzaamheden en leveringen van {company.name}</em></p>
-
-    <h2>1. Definities</h2>
-    <ul>
-      <li><strong>Opdrachtnemer:</strong> {company.name}, gevestigd te {company.address}, {company.postalCode} {company.city}.</li>
-      <li><strong>Opdrachtgever:</strong> de natuurlijke of rechtspersoon die met de opdrachtnemer een overeenkomst aangaat.</li>
-      <li><strong>Overeenkomst:</strong> iedere overeenkomst tussen opdrachtnemer en opdrachtgever tot het verrichten van loodgieters- en installatiewerk.</li>
-    </ul>
-
-    <h2>2. Toepasselijkheid</h2>
-    <p>
-      Deze voorwaarden zijn van toepassing op alle aanbiedingen, offertes en overeenkomsten van {company.name}. Aanvullende of afwijkende bedingen binden ons slechts indien wij deze schriftelijk en uitdrukkelijk hebben bevestigd.
-    </p>
-
-    <h2>3. Aanbiedingen en offertes</h2>
-    <p>
-      Alle offertes zijn vrijblijvend en geldig gedurende 30 dagen na datum, tenzij anders vermeld. Een offerte is gebaseerd op de informatie die de opdrachtgever verstrekt; onjuiste of onvolledige informatie kan tot aanpassing van prijs en planning leiden. Een overeenkomst komt pas tot stand na schriftelijke (of per e-mail bevestigde) opdrachtbevestiging.
-    </p>
-
-    <h2>4. Uitvoering van de overeenkomst</h2>
-    <p>
-      Wij voeren de werkzaamheden zorgvuldig uit met eigen, gecertificeerde vakmensen. De opdrachtgever zorgt ervoor dat de monteur vrijwel toegang heeft tot de werkplek en benodigde voorzieningen (water, elektra). Extra werkzaamheden die niet in de offerte zijn opgenomen en noodzakelijk blijken tijdens de uitvoering, worden vooraf gemeld en na akkoord uitgevoerd.
-    </p>
-
-    <h2>5. Leveringstijd</h2>
-    <p>
-      Opgegeven termijnen zijn indicatief en geen fatale termijn. Bij overschrijding melden wij dit zo snel mogelijk en stemmen wij een nieuw moment af. Force majeure (waaronder leveringsproblemen en extreme weersomstandigheden) ontlast ons tijdelijk van onze verplichtingen.
-    </p>
-
-    <h2>6. Garantie en klachten</h2>
-    <p>
-      Op al het geleverde werk geldt garantie conform de wettelijke bepalingen, naast eventuele fabrieksgarantie van geplaatste materialen. Klachten over de uitvoering dienen zo spoedig mogelijk, doch binnen 14 dagen na oplevering, schriftelijk te worden gemeld. Wij nemen binnen redelijke termijn contact op om de klacht te beoordelen en zo nodig te herstellen.
-    </p>
-
-    <h2>7. Aansprakelijkheid</h2>
-    <p>
-      {company.name} is uitsluitend aansprakelijk voor directe schade die het gevolg is van aan ons toerekenbare tekortkoming, tot maximaal het factuurbedrag van de betreffende opdracht. Aansprakelijkheid voor indirecte schade (waaronder gevolgschade, bedrijfsstilstand en gederfde winst) is uitgesloten. Deze beperking vervalt in geval van opzet of grove schuld.
-    </p>
-
-    <h2>8. Betaling</h2>
-    <p>
-      Betaling geschiedt binnen 14 dagen na factuurdatum, tenzij anders overeengekomen. Bij spoedopdrachten kan contante of directe betaling worden verlangd. Bij het niet-tijdig betalen is de opdrachtgever van rechtswege in verzuim en verschuldigd de wettelijke rente en buitengerechtelijke incassokosten conform het Besluit vergoeding voor buitengerechtelijke incassokosten.
-    </p>
-
-    <h2>9. Toepasselijk recht</h2>
-    <p>
-      Op alle overeenkomsten tussen {company.name} en de opdrachtgever is uitsluitend Nederlands recht van toepassing. Geschillen worden voorgelegd aan de bevoegde rechter in het arrondissement waarin {company.name} is gevestigd, tenzij de wet dwingend anders bepaalt.
-    </p>
-
-    <h2>Contact</h2>
-    <p>
-      Vragen over deze voorwaarden? Neem contact op via {company.email} of {company.phone}. {company.name} — {company.address}, {company.postalCode} {company.city}.
-    </p>
-  </div>
-</Layout>
+<Layout title="Algemene voorwaarden | Seghers Elektricien Helmond" description="Lees de algemene voorwaarden van Seghers Elektricien in Helmond. Heb je een vraag over je aanvraag of onze werkwijze? Neem dan rechtstreeks contact op.">
+<main class="bg-slate-50 py-14 px-5"><div class="mx-auto max-w-3xl">
+<div class="min-w-0"><a class="font-bold text-brand-primary" href="/">← Seghers Elektricien</a>
+<h1 class="text-4xl font-extrabold tracking-tight mt-6 mb-5">Algemene voorwaarden</h1>
+<div class="prose prose-slate prose-a:text-brand-primary-dark max-w-full"><section id="ondernemer"><h2>1. Ondernemer en toepasselijkheid</h2><p>Seghers Elektricien<br>Wethouder Van Wellaan 115<br>5701 CD Helmond, Nederland<br>Telefoon: <a href="tel:+31852124690">+31 85 212 4690</a><br>E-mail: <a href="mailto:info@segherselektricien.nl">info@segherselektricien.nl</a></p><p>Deze voorwaarden zijn bedoeld voor offertes en overeenkomsten voor elektrotechnische werkzaamheden door Seghers Elektricien. De klant ontvangt de toepasselijke versie vóór het sluiten van de overeenkomst op een manier waarop deze kan worden bewaard. Individuele schriftelijke afspraken gaan voor. Dwingende wettelijke consumentenrechten blijven altijd gelden.</p></section><section id="offerte"><h2>2. Offerte en overeenkomst</h2><p>Een offerte beschrijft de werkzaamheden, materialen, prijs of berekeningswijze, geldigheidsduur, eventuele voorrijkosten en de planning. Prijzen voor consumenten zijn inclusief btw. Kosten die niet in de prijs zijn inbegrepen, worden vooraf duidelijk vermeld.</p><p>Een aanvraag via deze website is een verzoek om contact of een offerte en vormt op zichzelf geen opdracht. Een overeenkomst ontstaat wanneer de klant en Seghers Elektricien het aanbod en de uitvoering hebben afgesproken. Bij aanvaarding ontvangt de klant een bevestiging van de gemaakte afspraken.</p></section><section id="informatie"><h2>3. Informatie en voorbereiding</h2><p>De klant geeft relevante informatie over de installatie, bekende gebreken, de locatie, gewenste apparatuur en de planning. De werkplek moet bereikbaar zijn. Voor tijdelijk uitschakelen van de stroom, toegang tot ruimtes en eventuele voorbereiding worden vooraf afspraken gemaakt.</p><p>Seghers Elektricien beoordeelt of de uitvoering veilig mogelijk is. Bij een onveilige situatie kan het werk worden onderbroken totdat een passende oplossing is afgesproken. De gevolgen voor planning en kosten worden besproken.</p></section><section id="uitvoering"><h2>4. Uitvoering en planning</h2><p>Seghers Elektricien voert de afgesproken werkzaamheden zorgvuldig en vakbekwaam uit, met inachtneming van toepasselijke voorschriften. De planning wordt afgestemd op de aard van het werk, beschikbaarheid en levering van materialen.</p><p>Een genoemde planning is alleen een vaste uiterste termijn als dat uitdrukkelijk is overeengekomen. Bij vertraging informeren partijen elkaar tijdig. De wettelijke rechten van de klant bij vertraging blijven gelden.</p></section><section id="meerwerk"><h2>5. Wijzigingen en meerwerk</h2><p>Werk buiten de afgesproken opdracht wordt vooraf besproken, inclusief de gevolgen voor prijs en planning. Seghers Elektricien vraagt de klant om akkoord voordat dit aanvullende werk wordt uitgevoerd, behoudens situaties waarin de wet anders bepaalt.</p><p>Bij een richtprijs wordt de klant tijdig gewaarschuwd als een wezenlijke overschrijding dreigt. Voor zover de wettelijke regeling over richtprijzen van toepassing is, wordt een overschrijding van meer dan 10% niet zonder tijdige waarschuwing en gelegenheid tot beperking doorberekend.</p></section><section id="betaling"><h2>6. Betaling</h2><p>De betaaltermijn staat in de offerte of opdrachtbevestiging. Als daar geen andere termijn is afgesproken, geldt een termijn van 14 dagen na factuurdatum. Een aanbetaling wordt alleen gevraagd als die vooraf is overeengekomen en wettelijk is toegestaan.</p><p>Bij uitblijvende betaling ontvangt een consument eerst een kosteloze schriftelijke aanmaning met de wettelijk vereiste betalingstermijn. Wettelijke rente en buitengerechtelijke incassokosten worden uitsluitend berekend als aan de wettelijke voorwaarden is voldaan. Een betwiste factuur en het recht op opschorting worden volgens de wet beoordeeld.</p></section><section id="oplevering"><h2>7. Oplevering en gebreken</h2><p>Na uitvoering wordt het werk met de klant doorgenomen, voor zover dat bij de opdracht past. Meld zichtbare onvolkomenheden bij voorkeur direct, zodat we die kunnen bespreken. Het niet direct melden betekent niet automatisch dat wettelijke rechten vervallen.</p><p>Een gebrek meldt de klant binnen bekwame tijd na ontdekking. Bij consumentenkoop geldt een melding binnen twee maanden na ontdekking in ieder geval als tijdig. Seghers Elektricien krijgt een redelijke gelegenheid om de klacht te onderzoeken en, als daarvoor een wettelijke verplichting bestaat, te herstellen of een andere passende oplossing te bieden.</p></section><section id="garantie"><h2>8. Garantie en aansprakelijkheid</h2><p>De klant behoudt het recht op deugdelijke producten en zorgvuldig uitgevoerd werk volgens de wet en de overeenkomst. Een eventuele fabrieksgarantie of aanvullende garantie beperkt deze wettelijke rechten niet. Bijzondere garantievoorwaarden worden vóór de opdracht verstrekt.</p><p>Voor aansprakelijkheid en vergoeding van schade gelden de wettelijke regels. Deze voorwaarden bevatten geen algemene uitsluiting voor fouten, letselschade of andere schade waarvoor aansprakelijkheid volgens de wet niet mag worden uitgesloten.</p></section><section id="annuleren"><h2>9. Verplaatsen en beëindigen</h2><p>Geef een gewenste verplaatsing of annulering zo snel mogelijk door. Partijen bespreken of de afspraak kan worden aangepast. Er geldt geen automatische vaste annuleringsboete op grond van deze voorwaarden.</p><p>Als de klant een overeenkomst beëindigt, worden de financiële gevolgen vastgesteld op basis van de toepasselijke wettelijke regeling en de concrete afspraken. Bij aanneming van werk wordt rekening gehouden met de overeengekomen prijs en de besparingen door het niet uitvoeren van het werk. Het wettelijke herroepingsrecht gaat voor wanneer dat van toepassing is.</p></section><section id="herroeping"><h2>10. Bedenktijd bij overeenkomsten op afstand of buiten de verkoopruimte</h2><p>Een consument heeft bij een op afstand of buiten de verkoopruimte gesloten dienstenovereenkomst in beginsel 14 dagen bedenktijd vanaf het sluiten van de overeenkomst. Voor de koop van goederen begint die termijn doorgaans na ontvangst. Wettelijke uitzonderingen kunnen gelden. De klant ontvangt vóór het sluiten de informatie die voor de concrete overeenkomst vereist is.</p><p>Wil de klant dat een dienst tijdens de bedenktijd begint, dan vragen we daarvoor vooraf een uitdrukkelijk verzoek. Bij herroeping kan alleen een evenredige vergoeding voor reeds verrichte diensten verschuldigd zijn als aan de wettelijke informatie- en toestemmingsvereisten is voldaan.</p><p>Het herroepingsrecht voor een volledig uitgevoerde dienst vervalt alleen wanneer de uitvoering met de vereiste uitdrukkelijke toestemming is begonnen en de consument heeft erkend dat dit recht na volledige uitvoering vervalt. Voor een bezoek dat de consument uitdrukkelijk heeft gevraagd voor dringende reparatie of onderhoud kan een wettelijke uitzondering gelden. Die uitzondering geldt niet automatisch voor ongevraagde extra diensten of andere goederen dan noodzakelijke vervangingsonderdelen.</p><p>Herroepen kan met een ondubbelzinnige verklaring per e-mail of brief, of met het onderstaande formulier. Wettelijke terugbetalingen vinden uiterlijk binnen 14 dagen na de herroepingsmelding plaats, met inachtneming van eventuele wettelijke uitzonderingen.</p></section><section id="formulier"><h2>11. Modelformulier voor herroeping</h2><div class="withdrawal-form"><p><strong>Aan:</strong> Seghers Elektricien, Wethouder Van Wellaan 115, 5701 CD Helmond, info@segherselektricien.nl.</p><p>Ik/Wij (*) deel/delen (*) u hierbij mede dat ik/wij (*) onze overeenkomst betreffende de verkoop van de volgende goederen / levering van de volgende dienst (*) herroep/herroepen (*):</p><p>Omschrijving: ........................................................<br>Besteld op / ontvangen op (*): ........................................................<br>Naam consument(en): ........................................................<br>Adres consument(en): ........................................................<br>Handtekening consument(en), alleen bij schriftelijke indiening: ........................................................<br>Datum: ........................................................</p><p>(*) Doorhalen wat niet van toepassing is.</p></div></section><section id="klachten"><h2>12. Klachten en geschillen</h2><p>Stuur een klacht met een beschrijving van het probleem en de opdrachtgegevens naar info@segherselektricien.nl. Seghers Elektricien bevestigt de ontvangst en geeft in beginsel binnen 14 dagen een inhoudelijke reactie, of laat weten wanneer nader onderzoek is afgerond.</p><p>Op de overeenkomst is Nederlands recht van toepassing. Een consument behoudt de bescherming van dwingend toepasselijk recht en kan een geschil voorleggen aan de volgens de wet bevoegde rechter. Er wordt geen verplichte afstand van consumentenrechten of verplichte geschillencommissie opgelegd.</p></section><section id="wijzigingen"><h2>13. Versie en wijzigingen</h2><p>De versie die bij het sluiten van de overeenkomst aan de klant is verstrekt, geldt voor die overeenkomst. Een latere wijziging op de website wijzigt een bestaande overeenkomst niet automatisch.</p></section><div class="policy-contact"><h2>Een vraag over deze informatie?</h2><p>Mail naar <a href="mailto:info@segherselektricien.nl">info@segherselektricien.nl</a> of bel <a href="tel:+31852124690">+31 85 212 4690</a>.</p></div></div></div></div></main></Layout>

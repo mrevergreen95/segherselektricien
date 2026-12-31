@@ -1,5 +1,5 @@
 {
-  "name": "abc-loodgieter",
+  "name": "segherselektricien",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -18,12 +18,17 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "typescript": "5.9.3"
+    "@types/node": "^22.20.8",
+    "typescript": "5.9.3",
+    "vite": "^6.4.6"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"
     ]
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.0"
   }
 }

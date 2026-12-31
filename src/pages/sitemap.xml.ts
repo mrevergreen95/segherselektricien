@@ -6,7 +6,7 @@ export const GET: APIRoute = async () => {
   const posts = await getCollection('blog');
   const lastmod = new Date().toISOString().split('T')[0];
 
-  const staticPages = ['/', '/over-ons', '/contact', '/blog', '/review', '/privacy', '/algemene-voorwaarden'];
+  const staticPages = ['/certificeringen', '/winkel', '/winkel/zaptec-go-2', '/winkel/hyxi-aura', '/winkel/hyxi-halo', '/winkel/hyxi-halo-uitbreidingsmodule', '/', '/diensten', '/werkgebied', '/over-ons', '/contact', '/blog', '/review', '/privacy', '/algemene-voorwaarden'];
   const servicePages = services.map((s) => `/diensten/${s.slug}`);
   const locationPages = locations.map((l) => `/locaties/${l.slug}`);
   const blogPages = posts.map((p) => `/blog/${p.slug}`);
@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
     .map((path) => {
       const priority = path === '/' ? '1.0' : '0.8';
       return `  <url>
-    <loc>${company.domain}${path === '/' ? '/' : path}</loc>
+    <loc>${company.domain}${path === '/' ? '/' : path + '/'}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${priority}</priority>

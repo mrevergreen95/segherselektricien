@@ -1,73 +1,11 @@
 ---
-import { company } from '@/lib/data';
 import Layout from '@/layouts/Layout.astro';
+import {company,locations,services,serviceCategories} from '@/lib/data';
+import LeadForm from '@/components/LeadForm.astro';
 import '@/styles/globals.css';
-
-const title = `Privacyverklaring | ${company.name}`;
-const description = `Privacyverklaring van ${company.name}: hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen. Volledig conform de AVG/GDPR.`;
-const breadcrumbs = [
-  { name: 'Home', href: '/' },
-  { name: 'Privacy', href: '/privacy' },
-];
 ---
-
-<Layout title={title} description={description} breadcrumbs={breadcrumbs}>
-  <div class="max-w-3xl mx-auto px-4 py-20 prose prose-lg">
-    <h1>Privacyverklaring</h1>
-    <p><em>Laatst bijgewerkt: {new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</em></p>
-
-    <h2>1. Algemeen</h2>
-    <p>
-      {company.name}, gevestigd te {company.address}, {company.postalCode} {company.city} (hierna: "{company.name}"), hecht grote waarde aan de bescherming van uw persoonsgegevens. In deze privacyverklaring leggen wij uit welke gegevens wij verzamelen, waarom wij dat doen en welke rechten u heeft. Wij handelen hierbij volledig in overeenstemming met de Algemene Verordening Gegevensbescherming (AVG).
-    </p>
-
-    <h2>2. Welke gegevens wij verzamelen</h2>
-    <p>Wij verwerken de volgende categorieën gegevens:</p>
-    <ul>
-      <li><strong>Contactgegevens</strong> die u zelf aan ons doorgeeft via de website, telefonisch of per e-mail: voornaam, achternaam, telefoonnummer, e-mailadres, adres en postcode.</li>
-      <li><strong>Aanvraaggegevens</strong>: de door u gekozen dienst, uw antwoorden op de aanvraagvragen, uw omschrijving van de situatie en eventueel geüploade foto's.</li>
-      <li><strong>WhatsApp-contactgegevens</strong>: naam en telefoonnummer wanneer u via WhatsApp contact met ons opneemt.</li>
-      <li><strong>Technische gegevens</strong>: uw IP-adres en browsergegevens worden door onze websiteprovider verwerkt ten behoeve van beveiliging en functionaliteit.</li>
-    </ul>
-
-    <h2>3. Waarvoor wij gegevens gebruiken</h2>
-    <p>Wij gebruiken uw gegevens uitsluitend voor:</p>
-    <ul>
-      <li>Het behandelen en opvolgen van uw aanvraag of contactverzoek;</li>
-      <li>Het maken en toesturen van offertes;</li>
-      <li>Het inplannen en uitvoeren van werkzaamheden;</li>
-      <li>Het kunnen bereiken van u over uw lopende opdracht;</li>
-      <li>Onze administratie en boekhouding, indien wettelijk vereist.</li>
-    </ul>
-    <p>Wij verkopen uw gegevens nooit aan derden en gebruiken deze niet voor ongevraagde marketing.</p>
-
-    <h2>4. Bewaartermijn</h2>
-    <p>
-      Wij bewaren uw gegevens niet langer dan noodzakelijk. Aanvraag- en offertedossiers bewaren wij tot maximaal 12 maanden na uw laatste contactmoment, tenzij er een opdracht uitvoortvloeit; dan bewaren wij de gegevens gedurende de wettelijk vereiste bewaartermijn (onder meer 7 jaar voor fiscale administratie).
-    </p>
-
-    <h2>5. Uw rechten</h2>
-    <p>U heeft het recht om:</p>
-    <ul>
-      <li>Inzage te krijgen in de gegevens die wij van u verwerken;</li>
-      <li>Correctie of verwijdering van uw gegevens te verzoeken;</li>
-      <li>Bezwaar te maken tegen de verwerking;</li>
-      <li>Beperking van de verwerking te verzoeken;</li>
-      <li>Uw gegevens in een gangbaar formaat te ontvangen (dataportabiliteit).</li>
-    </ul>
-    <p>Om van deze rechten gebruik te maken, mailt u naar {company.email}. Wij reageren binnen 4 weken. Bent u niet tevreden over onze reactie, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
-
-    <h2>6. Beveiliging</h2>
-    <p>
-      Wij treffen passende technische en organisatorische maatregelen om uw gegevens te beveiligen tegen verlies of onrechtmatige verwerking. Toegang tot uw gegevens is beperkt tot medewerkers die deze voor hun werk nodig hebben. Aan onze verwerkers (waaronder onze leveranciers voor e-mail en leadnotificaties) leggen wij verwerkersovereenkomsten op.
-    </p>
-
-    <h2>7. Contactgegevens</h2>
-    <p>
-      Vragen over deze privacyverklaring? Neem contact op:<br />
-      {company.name} — {company.address}, {company.postalCode} {company.city}<br />
-      Telefoon: {company.phone}<br />
-      E-mail: {company.email}
-    </p>
-  </div>
-</Layout>
+<Layout title="Privacyverklaring | Seghers Elektricien Helmond" description="Lees de privacyverklaring van Seghers Elektricien in Helmond. Heb je een vraag over je aanvraag of onze werkwijze? Neem dan rechtstreeks contact op.">
+<main class="bg-slate-50 py-14 px-5"><div class="mx-auto max-w-3xl">
+<div class="min-w-0"><a class="font-bold text-brand-primary" href="/">← Seghers Elektricien</a>
+<h1 class="text-4xl font-extrabold tracking-tight mt-6 mb-5">Privacyverklaring</h1>
+<div class="prose prose-slate prose-a:text-brand-primary-dark max-w-full"><section id="verantwoordelijke"><h2>1. Wie is verantwoordelijk?</h2><p>Seghers Elektricien<br>Wethouder Van Wellaan 115<br>5701 CD Helmond, Nederland<br>Telefoon: <a href="tel:+31852124690">+31 85 212 4690</a><br>E-mail: <a href="mailto:info@segherselektricien.nl">info@segherselektricien.nl</a></p><p>Seghers Elektricien is verantwoordelijk voor de verwerking van persoonsgegevens voor contact, offertes en de uitvoering van opdrachten. Voor privacyvragen en verzoeken kun je contact opnemen via bovenstaand e-mailadres.</p></section><section id="gegevens"><h2>2. Welke gegevens verwerken we?</h2><p>Als je contact opneemt of een opdracht geeft, kunnen we je naam, e-mailadres, telefoonnummer, adres, postcode, woonplaats, correspondentie, offerte- en opdrachtgegevens, factuur- en betaalgegevens verwerken. Foto’s of tekeningen die je zelf meestuurt kunnen ook persoonsgegevens bevatten. Stuur alleen informatie die nodig is voor je vraag of opdracht.</p><p>Bij een online bezoek kunnen de hosting- en beveiligingssystemen technische gegevens verwerken, zoals een IP-adres, bezochte URL, tijdstip en foutmeldingen. Welke technische gegevens daadwerkelijk worden vastgelegd, hangt af van de uiteindelijke hostingconfiguratie. Deze website bevat zelf geen analytics of advertentietracking.</p></section><section id="doelen"><h2>3. Doelen en wettelijke grondslagen</h2><div class="policy-table-wrap"><table><thead><tr><th>Doel</th><th>Grondslag</th></tr></thead><tbody><tr><td>Je vraag beantwoorden en op jouw verzoek een offerte voorbereiden</td><td>Voorbereiding of uitvoering van een overeenkomst; bij een algemene vraag het gerechtvaardigd belang bij normale zakelijke communicatie</td></tr><tr><td>Een afspraak plannen en een opdracht uitvoeren</td><td>Uitvoering van een overeenkomst</td></tr><tr><td>Factureren en de fiscale administratie voeren</td><td>Uitvoering van de overeenkomst en wettelijke verplichting</td></tr><tr><td>Een klacht behandelen of een rechtsvordering onderbouwen</td><td>Uitvoering van de overeenkomst en gerechtvaardigd belang bij de bescherming van rechten</td></tr><tr><td>Website en communicatie beveiligen</td><td>Gerechtvaardigd belang bij veilige en betrouwbare dienstverlening, met afweging van jouw privacybelangen</td></tr></tbody></table></div><p>Gegevens die nodig zijn voor een offerte of uitvoering zijn niet verplicht voor een algemeen websitebezoek. Zonder voldoende contact- of locatiegegevens kunnen we je aanvraag mogelijk niet behandelen.</p></section><section><h2>4. Aanvragen en WhatsApp</h2><p>De configurator rekent in je browser. Bij verzending verwerken we je gegevens, keuzes en eventuele foto via onze dienstverleners voor hosting, routering, e-mail en het afgeschermde klantdashboard. Bij het WhatsApp-formulier ontvangen we je naam en nummer voordat WhatsApp opent. WhatsApp verwerkt je gegevens volgens zijn eigen privacybeleid.</p></section><section id="bewaren"><h2>5. Hoe lang bewaren we gegevens?</h2><ul><li>Algemene vragen en niet tot een opdracht leidende offertecontacten: in beginsel maximaal 12 maanden na het laatste relevante contact, tenzij verdere bewaring nodig is voor een lopende kwestie.</li><li>Opdracht- en werkgegevens: zolang nodig voor de uitvoering, nazorg, garantie en de onderbouwing of afhandeling van rechten en claims. De termijn wordt afgestemd op het soort opdracht en toepasselijke wettelijke termijnen.</li><li>Fiscale basisadministratie en facturen: in beginsel 7 jaar; waar voor de betreffende gegevens een langere fiscale bewaarplicht geldt, zoals bij bepaalde onroerende-zakengegevens, 10 jaar.</li><li>Technische beveiligingsgegevens: niet langer dan nodig voor beveiliging of incidentonderzoek, binnen de instellingen van de gekozen hostingdienst.</li><li>De lokale instelling voor de cookiemelding: maximaal 180 dagen; zie het cookiebeleid.</li></ul><p>Na afloop verwijderen of anonimiseren we gegevens, tenzij een wettelijke verplichting of een concrete gerechtvaardigde noodzaak verdere bewaring vereist.</p></section><section id="delen"><h2>6. Ontvangers en externe diensten</h2><p>We verkopen je gegevens niet. Voor zover noodzakelijk kunnen gegevens worden verwerkt door dienstverleners voor e-mail, hosting, administratie of uitvoering van de opdracht, of worden verstrekt aan de Belastingdienst en andere bevoegde instanties wanneer de wet dat verlangt. Met partijen die in onze opdracht verwerken, moeten passende afspraken over beveiliging en privacy gelden.</p><p>Gebruik je WhatsApp, dan verwerkt ook WhatsApp je gegevens volgens het eigen privacybeleid. Je kunt in plaats daarvan bellen of e-mailen. De lettertypen en afbeeldingen van deze website worden lokaal vanaf de website geladen; er is geen Google Fonts-verbinding nodig.</p><p>Als een externe dienst gegevens buiten de Europese Economische Ruimte verwerkt, moet een geldige doorgiftegrondslag bestaan, zoals een toepasselijk adequaatheidsbesluit of passende contractuele waarborgen. Voor informatie over de betrokken dienstverleners en waarborgen kun je contact met ons opnemen.</p></section><section id="rechten"><h2>7. Jouw privacyrechten</h2><p>Afhankelijk van de wettelijke voorwaarden kun je verzoeken om inzage, correctie, verwijdering, beperking of overdraagbaarheid van je gegevens. Je kunt bezwaar maken tegen verwerking op basis van een gerechtvaardigd belang. Als verwerking op toestemming berust, kun je die toestemming intrekken zonder dat dit de rechtmatigheid van eerdere verwerking aantast.</p><p>Mail je verzoek naar info@segherselektricien.nl. We reageren in beginsel binnen één maand. Bij een complex verzoek kan de termijn volgens de AVG met maximaal twee maanden worden verlengd; dat laten we binnen de eerste maand weten. We vragen alleen aanvullende identificatie als dat nodig is om je identiteit vast te stellen.</p><p>Je kunt een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>. Je mag ons ook eerst benaderen om een oplossing te bespreken.</p></section><section id="beveiliging"><h2>8. Beveiliging en geautomatiseerde besluiten</h2><p>We moeten passende technische en organisatorische maatregelen treffen om persoonsgegevens te beschermen tegen verlies, onbevoegde toegang en onrechtmatig gebruik. Welke maatregelen nodig zijn, hangt af van de gegevens, verwerking en risico’s. Deel geen wachtwoorden, identiteitsbewijzen of bijzondere persoonsgegevens via het offerteformulier.</p><p>Deze website neemt geen geautomatiseerde besluiten met rechtsgevolgen en maakt geen persoonsprofielen. De digitale assistent is alleen een keuzehulp.</p></section><section><h2>9. Externe diensten</h2><p>Bij het laden van de kaart op een locatiepagina kan Google je IP-adres en browsergegevens ontvangen. Voor de Google-review verlaat je deze website.</p></section><div class="policy-contact"><h2>Een vraag over deze informatie?</h2><p>Mail naar <a href="mailto:info@segherselektricien.nl">info@segherselektricien.nl</a> of bel <a href="tel:+31852124690">+31 85 212 4690</a>.</p></div></div></div></div></main></Layout>

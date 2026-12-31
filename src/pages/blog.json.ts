@@ -10,7 +10,7 @@ export async function GET() {
         description: p.data.description,
         pubDate: p.data.pubDate.toISOString(),
         category: p.data.category,
-        heroImage: p.data.heroImage ?? `/blog-${p.slug}-hero.webp`,
+        readingTime: Math.max(1, Math.ceil(p.body.split(/\s+/).length/220)),
       }))
     ),
     { headers: { 'Content-Type': 'application/json' } }

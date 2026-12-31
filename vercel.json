@@ -1,0 +1,175 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/diensten/elektrische-installaties/",
+      "destination": "/diensten/elektra-aanleggen/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/groepenkast/",
+      "destination": "/diensten/groepenkast-vervangen/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/krachtstroom-kookplaat/",
+      "destination": "/diensten/perilex-aansluiting-aanleggen/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/laadpalen/",
+      "destination": "/diensten/laadpaal-installeren/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/spoedservice/",
+      "destination": "/diensten/elektricien-spoed-24-7/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/thuisbatterij/",
+      "destination": "/diensten/thuisbatterij-installeren/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/verbouwing-renovatie/",
+      "destination": "/diensten/elektra-renoveren/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/verlichting/",
+      "destination": "/diensten/verlichting-installeren/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/zonnepanelen/",
+      "destination": "/diensten/zonnepanelen-aansluiten/",
+      "permanent": true
+    },
+    {
+      "source": "/werkgebied/helmond/",
+      "destination": "/locaties/helmond/",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/cookies/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/nen-1010/",
+      "destination": "/diensten/nen-1010-keuring/",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/nen-3140/",
+      "destination": "/diensten/nen-3140-keuring/",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/scios-scope-10/",
+      "destination": "/diensten/scope-10-keuring/",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws/hyxi-thuisbatterijen/",
+      "destination": "/blog/hyxi-thuisbatterijen/",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws/groepenkast-uitbreiden/",
+      "destination": "/blog/groepenkast-uitbreiden/",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws/thuisbatterij-kiezen/",
+      "destination": "/blog/thuisbatterij-kiezen/",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws/laadpunt-aan-huis/",
+      "destination": "/blog/laadpunt-aan-huis/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/laadpalen/zaptec-go-2/",
+      "destination": "/winkel/zaptec-go-2/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/thuisbatterij/hyxi-aura/",
+      "destination": "/winkel/hyxi-aura/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/thuisbatterij/hyxi-halo/",
+      "destination": "/winkel/hyxi-halo/",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/thuisbatterij/hyxi-halo-uitbreidingsmodule/",
+      "destination": "/winkel/hyxi-halo-uitbreidingsmodule/",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/installq/",
+      "destination": "/certificeringen/#installq",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/iso-9001/",
+      "destination": "/certificeringen/#iso-9001",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/nen-4010/",
+      "destination": "/certificeringen/#nen-4010",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/scios-scope-12/",
+      "destination": "/certificeringen/#scios-scope-12",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/scios-scope-8/",
+      "destination": "/certificeringen/#scios-scope-8",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/scios-scope-9/",
+      "destination": "/certificeringen/#scios-scope-9",
+      "permanent": true
+    },
+    {
+      "source": "/certificeringen/vca/",
+      "destination": "/certificeringen/#vca",
+      "permanent": true
+    },
+    {
+      "source": "/werkgebied/de-peel/",
+      "destination": "/werkgebied/#de-peel",
+      "permanent": true
+    },
+    {
+      "source": "/werkgebied/geldrop-mierlo-nuenen/",
+      "destination": "/werkgebied/#geldrop-mierlo-nuenen",
+      "permanent": true
+    },
+    {
+      "source": "/werkgebied/laarbeek-gemert/",
+      "destination": "/werkgebied/#laarbeek-gemert",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/industriele-elektra/",
+      "destination": "/diensten/krachtstroom-aanleggen/",
+      "permanent": true
+    }
+  ]
+}

@@ -134,7 +134,7 @@ const breadcrumbTrail = [
 
         {relatedLinks && relatedLinks.length > 0 && (
           <div style="margin-top: 48px;">
-            <h3 style="font-weight: 800; font-size: 20px; color: var(--text-dark); margin-bottom: 14px;">Gerelateerde diensten</h3>
+            <h3 style="font-weight: 800; font-size: 20px; color: var(--text-dark); margin-bottom: 14px;">{mapEmbedCity ? 'Plaatsen in de buurt' : 'Gerelateerde diensten'}</h3>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
               {relatedLinks.map((l) => (
                 <a href={l.href} style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 50px; padding: 9px 18px; font-size: 14px; font-weight: 600; color: var(--text-dark); text-decoration: none; transition: all .2s;">

@@ -5,23 +5,6 @@ import Icon from '@/components/Icon.astro';
 import LeadForm from '@/components/LeadForm.astro';
 import '@/styles/globals.css';
 
-const arrivalBySlug: Record<string, string> = {
-  heerlen: '± 30 min',
-  'merkstein-heerlen': '± 30 min',
-  eygelshoven: '± 30 min',
-  schaesberg: '± 30 min',
-  kerkrade: '30 – 45 min',
-  brunssum: '30 – 45 min',
-  landgraaf: '30 – 45 min',
-  hoensbroek: '30 – 45 min',
-  nuth: '30 – 45 min',
-  voerendaal: '30 – 45 min',
-  simpelveld: '30 – 45 min',
-  sittard: 'Zelfde dag',
-  vaals: 'Zelfde dag',
-  gulpen: 'Zelfde dag',
-  beekdaelen: 'Zelfde dag',
-};
 
 const mapLatitudes = locations.map((loc) => loc.lat);
 const mapLongitudes = locations.map((loc) => loc.lng);
@@ -35,19 +18,12 @@ const mapPosition = (loc: typeof locations[number]) => {
   return `left: ${x.toFixed(2)}%; top: ${y.toFixed(2)}%;`;
 };
 
-const homeCards: Record<string, { name: string; desc: string }> = {
-  'waterlekkage-opsporen': { name: 'Lekken opsporen', desc: 'We vinden verborgen lekkages en repareren de leiding.' },
-  'afvoer-ontstoppen': { name: 'Afvoer ontstoppen', desc: 'We verhelpen verstoppingen van gootsteen tot hoofdriool.' },
-  'cv-ketel-installeren-onderhouden': { name: 'Cv-ketels', desc: 'We installeren en onderhouden uw ketel en lossen storingen op.' },
-  'waterleidingen-aanleggen-verleggen': { name: 'Water- en gasleidingen', desc: 'We leggen leidingen aan, verleggen ze en testen op lekkage.' },
-  'complete-badkamerinstallatie': { name: 'Badkamer en sanitair', desc: 'We installeren uw sanitair, van losse kraan tot complete badkamer.' },
-  'vloerverwarming-aanleggen-spoelen': { name: 'Vloerverwarming', desc: 'We leggen vloerverwarming aan en plaatsen radiatoren.' },
-};
+const homeCards: Record<string,{name:string;desc:string}> = {};
 
 const initialCategory = serviceCategories[0];
 
-const title = 'Loodgieter Heerlen | ABC Loodgieter — 24/7 Spoedservice Parkstad';
-const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers. Vakwerk met garantie — vraag vandaag uw offerte aan.';
+const title = 'Elektricien Helmond | Seghers Elektricien • 24/7 spoed';
+const description = 'Elektricien in Helmond voor stroomstoringen, een nieuwe groepenkast, laadpaal of thuisbatterij. Stel je installatie samen of bel direct bij spoed.';
 
 // Blog posts loaded client-side from /blog.json
 ---
@@ -56,7 +32,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
   {/* HERO */}
   <section class="relative min-h-[780px] flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0">
-      <img src="/hero-bg.webp" alt="Vakwerk van een loodgieter: nette koperen leidingen en gereedschap bij een moderne installatie" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
+      <img src="/hero-bg.webp" alt="Elektrotechniek in Helmond" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
       <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.64) 100%);"></div>
     </div>
 
@@ -66,47 +42,39 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           <div class="flex flex-col items-center lg:items-start">
             <span class="inline-flex items-center gap-2 border text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 uppercase tracking-wider bg-brand-primary/20 border-brand-primary/50 text-white">
               <span class="w-2 h-2 rounded-full animate-pulse bg-brand-primary"></span>
-              24/7 spoedservice in {company.city} & Parkstad
+<a class="text-white" href={company.phoneLink}>24/7 spoed · {company.phone}</a>
             </span>
             <h1 class="font-extrabold leading-[1.12] tracking-tight mb-6 text-white" style="font-size: clamp(32px, 5vw, 54px);">
-              Uw loodgieter in <span class="text-brand-primary">Heerlen</span><br />en heel Parkstad
+Elektricien in <span class="hero-accent">Helmond</span><br />en omgeving
             </h1>
             <p class="text-gray-200 text-lg leading-relaxed lg:mb-8 max-w-lg mx-auto lg:mx-0">
-              Van acute lekkage tot complete badkamerinstallatie. {company.name} levert vakwerk met garantie — snel, netjes en met een heldere maatwerkofferte vooraf.
+De stroom valt uit, je keuken wordt verbouwd of je wilt thuis laden. Bespreek je klus met Seghers Elektricien of stel je installatie hier samen.
             </p>
           </div>
           <div class="order-last flex flex-col items-center lg:items-start">
-            <ul class="space-y-3 mb-5 lg:mb-8 inline-block text-left">
+            <ul class="space-y-3 mb-5 lg:mb-8 inline-block text-left text-white font-semibold">
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-                <span class="font-semibold text-sm sm:text-base text-white">Binnen een uur ter plaatse bij spoed</span>
+<span>Direct bellen bij een storing</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-                <span class="font-semibold text-sm sm:text-base text-white">Gecertificeerde vakmensen, geen onderaannemers</span>
+<span>Advies over je huidige meterkast</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-                <span class="font-semibold text-sm sm:text-base text-white">Duidelijke maatwerkofferte, geen verrassingen</span>
+<span>Offerte afgestemd op jouw woning</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-brand-primary flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3 text-white" /></span>
-                <span class="font-semibold text-sm sm:text-base text-white">Ook 's avonds, 's nachts en in weekenden</span>
+<span>Ook voor zakelijk laden</span>
               </li>
             </ul>
-            <div class="w-full flex justify-center lg:justify-start items-start text-left self-start">
-              <div class="lg:scale-[0.62] lg:origin-left bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 max-w-xs">
-                <div class="flex items-center gap-1 mb-1.5">
-                  {[0,1,2,3,4].map(() => <Icon name="star" class="w-4 h-4 text-amber-400" />)}
-                </div>
-                <p class="text-white font-bold text-sm">Klantbeoordeling</p>
-                <p class="text-gray-300 text-xs">5,0 op 5 — op basis van tevreden klanten in Parkstad</p>
-              </div>
-            </div>
+<button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-6 py-3 text-white font-bold" onclick={`window.location.href='${company.phoneLink}'`}><Icon name="phone"/> Spoed? {company.phone}</button>
           </div>
         </div>
 
-        <div class="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto" id="lead-form">
+        <div class="w-full max-w-md mx-auto lg:mx-0 lg:ml-auto" id="hero-intake">
           <LeadForm />
         </div>
       </div>
@@ -143,7 +111,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           Onze expertises
         </span>
         <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Onze <span class="text-brand-primary">specialisaties</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Zes vakgebieden waar wij dagelijks op topniveau in excelleren — van spoedlekkage tot complete badkamerrenovatie.</p>
+<p class="text-gray-500 text-lg">Van een plotselinge storing tot de voorbereiding van je nieuwe keuken.</p>
       </div>
       <div class="flex flex-wrap justify-center gap-8">
         {specializations.map((spec) => (
@@ -175,7 +143,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           Alle diensten
         </span>
         <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Alles voor uw <span class="text-brand-primary">installaties</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van lekkage tot leidingwerk: elke klus wordt door eigen vakmensen uitgevoerd. Klik op een categorie voor alle diensten.</p>
+<p class="text-gray-500 text-lg">Kies een categorie en bekijk wat er bij jouw klus komt kijken.</p>
       </div>
       <div id="diensten-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
         {serviceCategories.map((cat, idx) => (
@@ -234,13 +202,13 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Ons werkgebied
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Actief in <span class="text-brand-primary">{company.city}</span> en heel Parkstad</h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Van Heerlen tot Sittard en van Vaals tot Brunssum: onze monteurs zijn dag en nacht snel ter plaatse.</p>
+        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Actief in <span class="text-brand-primary">{company.city}</span> en omgeving</h2>
+<p class="text-gray-500 text-lg">Kies je plaats op de kaart of in de lijst. We plannen het bezoek in overleg.</p>
       </div>
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
         <div class="lg:col-span-5">
-          <div id="werkgebied-map" class="wg-local-map" aria-label="Stilistische kaart van het werkgebied van ABC Loodgieter">
-            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Heerlen en Parkstad">
+          <div id="werkgebied-map" class="wg-local-map" aria-label="Stilistische kaart van het werkgebied van Seghers Elektricien">
+            <svg class="wg-local-svg" viewBox="0 0 600 460" role="img" aria-label="Werkgebied rond Helmond">
               <defs>
                 <pattern id="wg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
                   <path d="M 32 0 L 0 0 0 32" fill="none" stroke="currentColor" stroke-width="1" />
@@ -260,25 +228,25 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
               <path class="wg-map-river" d="M478 -20 C430 72 458 126 432 196 S468 316 418 480" />
               <circle cx="302" cy="230" r="112" class="wg-map-radius wg-map-radius-outer" />
               <circle cx="302" cy="230" r="68" class="wg-map-radius wg-map-radius-inner" />
-              <text x="28" y="38" class="wg-map-caption">REGIO PARKSTAD</text>
+<text x="28" y="38" class="wg-map-caption">REGIO HELMOND</text>
               <text x="28" y="58" class="wg-map-subcaption">Lokale service &amp; spoedhulp</text>
             </svg>
 
             {locations.map((loc) => {
-              const isHQ = loc.slug === 'heerlen';
+              const isHQ = loc.slug === 'helmond';
               return (
                 <a
                   href={`/locaties/${loc.slug}`}
                   data-map-pin={loc.slug}
                   class:list={['wg-local-pin', { 'wg-local-pin--hq': isHQ }]}
                   style={mapPosition(loc)}
-                  aria-label={`${loc.name}, aanrijtijd ${arrivalBySlug[loc.slug]}`}
+aria-label={`Elektricien in ${loc.name}`}
                 >
                   {isHQ && <span class="wg-local-halo"></span>}
                   <span class="wg-local-dot"><Icon name="mapPin" class="w-3.5 h-3.5" /></span>
                   <span class="wg-local-tag">
                     <strong>{loc.name}</strong>
-                    <small>{arrivalBySlug[loc.slug]}</small>
+<small>Bekijk werkgebied</small>
                   </span>
                 </a>
               );
@@ -286,7 +254,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
 
             <div class="wg-local-legend">
               <span class="wg-local-legend-dot"></span>
-              <span>Eigen monteurs in de regio</span>
+              <span>Werkgebied vanuit Helmond</span>
             </div>
           </div>
         </div>
@@ -315,8 +283,8 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Ons werk
         </span>
-        <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-white">Recent uitgevoerde <span class="text-brand-primary">projecten</span></h2>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Een blik op het vakwerk van onze monteurs: strak afgewerkt, duurzaam en met oog voor detail.</p>
+<h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-white">Elektra <span class="hero-accent">in beeld</span></h2>
+<p class="text-gray-300">Sfeerbeelden van de mogelijkheden in en om je woning.</p>
       </div>
       <div class="relative overflow-hidden rounded-2xl" id="gallery-slider">
         <div class="relative flex gap-4 transition-transform duration-500 ease-in-out" id="gallery-track">
@@ -346,7 +314,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
           Tips & advies
         </span>
         <h2 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Handige tips van onze <span class="text-brand-primary">vakmensen</span></h2>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies om problemen te voorkomen — geschreven door de monteurs die er elke dag mee werken.</p>
+<p class="text-gray-500 text-lg">Praktische vragen over aansluiten, opladen en opslaan.</p>
       </div>
       <div class="grid md:grid-cols-3 gap-8" id="home-blog-grid">
         {[
@@ -386,6 +354,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
     let timer: ReturnType<typeof setInterval>;
 
     function setSlide(idx: number) {
+      if(!track || !dotsWrap) return;
       current = ((idx % total) + total) % total;
       const slide = track.children[current] as HTMLElement;
       track.style.transform = `translateX(-${slide.offsetLeft}px)`;
@@ -479,7 +448,7 @@ const description = 'Loodgieter in Heerlen en heel Parkstad. 24/7 spoedservice v
             <h3 class="font-extrabold text-lg mb-2.5 text-text-dark group-hover:text-brand-primary transition-colors">${p.title}</h3>
             <p class="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">${p.description}</p>
             <span class="flex items-center justify-between text-sm">
-              <span class="text-gray-400 font-medium">${fmt(p.pubDate)}</span>
+              <span class="text-gray-400 font-medium">${p.readingTime} min leestijd</span>
               <span class="font-bold text-brand-primary">Lees meer →</span>
             </span>
           </div>

@@ -8,8 +8,7 @@ import '@/styles/globals.css';
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label={company.name}>
-        <span class="w-11 h-11 rounded-xl bg-brand-primary text-white flex items-center justify-center font-extrabold text-lg shadow-sm">AB</span>
-        <span class="font-extrabold text-xl text-text-dark tracking-tight">ABC <span class="text-brand-primary">Loodgieter</span></span>
+<img src="/logo.svg" alt="Seghers Elektricien" width="156" height="50" class="w-32 sm:w-40 h-auto" />
       </a>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="Hoofdnavigatie">
@@ -157,13 +156,13 @@ import '@/styles/globals.css';
       clearTimeout(timer);
       menu.classList.remove('hidden');
       trigger.setAttribute('aria-expanded', 'true');
-      (trigger.querySelector('svg') as HTMLElement)?.classList.add('rotate-180');
+      trigger.querySelector('svg')?.classList.add('rotate-180');
     };
     const close = () => {
       timer = setTimeout(() => {
         menu.classList.add('hidden');
         trigger.setAttribute('aria-expanded', 'false');
-        (trigger.querySelector('svg') as HTMLElement)?.classList.remove('rotate-180');
+        trigger.querySelector('svg')?.classList.remove('rotate-180');
       }, 150);
     };
     dd.addEventListener('mouseenter', open);

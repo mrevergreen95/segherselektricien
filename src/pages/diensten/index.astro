@@ -1,0 +1,11 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import {company,locations,services,serviceCategories} from '@/lib/data';
+import LeadForm from '@/components/LeadForm.astro';
+import '@/styles/globals.css';
+---
+<Layout title="Diensten | Seghers Elektricien in Helmond en omgeving" description="Bekijk het overzicht van Seghers Elektricien in Helmond en omgeving. Kies je plaats of dienst en bespreek je plannen voor de elektrische installatie.">
+<main class="bg-slate-50 py-14 px-5"><div class="mx-auto max-w-3xl">
+<div class="min-w-0"><a class="font-bold text-brand-primary" href="/">← Seghers Elektricien</a>
+<h1 class="text-4xl font-extrabold tracking-tight mt-6 mb-5">Diensten van Seghers Elektricien</h1>
+<div class="prose prose-slate prose-a:text-brand-primary-dark max-w-full">{serviceCategories.map(cat=><section><h2>{cat.name}</h2><ul>{services.filter(s=>s.category===cat.slug).map(s=><li><a href={`/diensten/${s.slug}/`}>{s.name}</a></li>)}</ul></section>)}</div></div></div></main></Layout>

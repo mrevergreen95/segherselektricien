@@ -19,7 +19,7 @@ interface Props {
 
 const {
   title,
-  description = 'ABC Loodgieter in Heerlen: 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers in heel Parkstad. Vakwerk met garantie.',
+  description = 'Elektricien in Helmond en omgeving voor storingen, meterkasten en laadpunten. Neem contact op met Seghers Elektricien voor een offerte op maat.',
   keywords = company.defaultKeywords,
   ogImage = '/og-image.webp',
   preloadImage,
@@ -42,12 +42,12 @@ const dayMap: Record<string, string> = {
 
 const schemaGraph: Record<string, unknown>[] = [
   {
-    '@type': 'LocalBusiness',
+    '@type': 'Electrician',
     '@id': company.domain,
     name: company.name,
     image: fullOgImage,
     url: company.domain,
-    telephone: '+31612342596',
+    telephone: company.phoneLink.slice(4),
     email: company.email,
     priceRange: '$$',
     address: {
@@ -68,7 +68,7 @@ const schemaGraph: Record<string, unknown>[] = [
         opens: '00:00',
         closes: '23:59',
       })),
-    sameAs: company.reviewUrl ? [company.reviewUrl] : [],
+    sameAs: [company.googleReviewUrl],
   },
 ];
 
@@ -104,7 +104,7 @@ if (faqs && faqs.length > 0) {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index, follow" : "noindex, nofollow"} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />

@@ -6,9 +6,9 @@ import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const title = `Blog | ${company.name} — Tips van onze loodgieters`;
-const description = `Handige tips en adviezen van de vakmensen van ${company.name}: lekkages opsporen, cv-onderhoud, verstoppingen voorkomen en meer.`;
-const keywords = `loodgietersblog Heerlen, loodgieters tips, cv-onderhoud tips, lekkage opsporen advies, verstopping voorkomen`;
+const title = 'Elektra in huis | Praktische tips van Seghers Elektricien';
+const description = 'Lees praktische tips over thuisladen, groepenkasten en het opslaan van zonnestroom. Ontdek wat je alvast kunt uitzoeken of bel Seghers voor advies.';
+const keywords = company.defaultKeywords;
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'Blog', href: '/blog' },
@@ -25,7 +25,7 @@ const fmt = (d: Date) => d.toLocaleDateString('nl-NL', { day: 'numeric', month: 
           Blog
         </span>
         <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Tips van onze <span class="text-brand-primary">vakmensen</span></h1>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Praktisch advies uit de praktijk — geschreven door de monteurs die elke dag in Parkstad aan het werk zijn.</p>
+<p class="text-gray-500 text-lg">Van laadpunt tot thuisbatterij: wat wil je vooraf weten?</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8">
