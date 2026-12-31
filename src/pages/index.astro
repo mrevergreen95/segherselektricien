@@ -28,17 +28,32 @@ const description = 'Elektricien in Helmond voor stroomstoringen, een nieuwe gro
 // Blog posts loaded client-side from /blog.json
 ---
 
-<Layout title={title} description={description} preloadImage="/hero-bg.webp">
+<Layout title={title} description={description}>
   {/* HERO */}
-  <section class="relative min-h-[780px] flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0">
-      <img src="/hero-bg.webp" alt="Elektrotechniek in Helmond" width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover hero-kenburns" />
-      <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.64) 100%);"></div>
-    </div>
-
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 lg:pt-20 lg:pb-28">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center justify-items-center text-center lg:text-left">
-        <div class="contents lg:flex lg:flex-col lg:items-start">
+  <section class="team-hero relative overflow-hidden">
+    <picture class="team-picture">
+      <source media="(min-width: 64rem)" srcset="/team-3-desktop.webp" />
+      <img src="/team-1-mobiel.webp" alt="Sfeerbeeld van twee elektriciens bij een Seghers-bedrijfsbus" fetchpriority="high" width="1080" height="738" />
+    </picture>
+    <style>
+      .team-hero {background:#101f39}
+      .team-picture {display:block;position:relative;width:min(100%,42rem);margin:auto;aspect-ratio:1536/1050}
+      .team-picture img {width:100%;height:100%;object-fit:cover;object-position:center 25%}
+      .team-picture::after {content:'';position:absolute;inset:0;background:linear-gradient(transparent 78%,#101f39)}
+      @media(min-width:64rem){
+        .team-picture {position:absolute;top:0;left:max(0px,50% - 800px);width:min(65%,948px);height:clamp(398px,37vw,510px)}
+        .team-picture::after {background:linear-gradient(transparent 60%,#101f39 100%),linear-gradient(to right,transparent 83%,#101f39),linear-gradient(to left,transparent 94%,#101f39aa)}
+        .team-copy {padding-top:clamp(270px,25vw,342px)}
+        .team-copy h1 {font-size:clamp(34px,3.55vw,50px)!important;margin-bottom:12px}
+        .team-copy p {margin-bottom:20px}
+        .team-copy ul {margin-bottom:20px}
+        .team-copy span:first-child:has(a) {margin-bottom:14px;background:#10203aeb}
+      }
+      @media(min-width:64rem) and (max-width:80rem){.team-picture{width:56%;height:37vw}}
+    </style>
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 lg:pt-12 lg:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-start justify-items-center text-center lg:text-left">
+        <div class="team-copy contents lg:flex lg:flex-col lg:items-start">
           <div class="flex flex-col items-center lg:items-start">
             <span class="inline-flex items-center gap-2 border text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 uppercase tracking-wider bg-brand-primary/20 border-brand-primary/50 text-white">
               <span class="w-2 h-2 rounded-full animate-pulse bg-brand-primary"></span>
@@ -82,7 +97,7 @@ De stroom valt uit, je keuken wordt verbouwd of je wilt thuis laden. Bespreek je
   </section>
 
   {/* USP STRIP */}
-  <section class="relative z-20 -mt-12 lg:-mt-16">
+  <section class="relative z-20">
     <div class="w-full bg-brand-dark shadow-2xl border-y border-white/10">
       <div class="max-w-7xl mx-auto px-6 py-8 lg:px-10 lg:py-10">
         <div class="grid grid-cols-2 lg:grid-cols-4 items-stretch gap-6 lg:gap-8">
